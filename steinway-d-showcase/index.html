@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151310">
+  <title>Concert Grand · 三角钢琴</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#151310;color:#f1ebe1;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;overflow:hidden}
+    canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+    #viewport{position:fixed;inset:0}header{position:absolute;top:38px;left:44px;pointer-events:none}
+    .eyebrow{font-size:10px;letter-spacing:.32em;color:#c3a777}h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;font-weight:400;letter-spacing:-.02em;margin:11px 0 8px}
+    header p{font-size:11px;color:#c0b8a9;letter-spacing:.06em;margin:0}.spec{position:absolute;right:44px;top:43px;text-align:right;color:#c0b8a9;font-size:10px;line-height:1.9;letter-spacing:.15em;pointer-events:none}
+    .spec strong{font-family:Georgia,serif;font-size:25px;letter-spacing:.02em;color:#ddd2bd;font-weight:400}
+    footer{position:absolute;bottom:29px;left:44px;right:44px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .hint{color:#b5afa5;font-size:10px;letter-spacing:.06em;line-height:1.9;pointer-events:none}.hint span{color:#827b71;font-size:9px}
+    nav{display:flex;align-items:center;gap:4px;padding:5px;background:#201d19cc;backdrop-filter:blur(16px);border:1px solid #bca27a30;border-radius:9px}
+    button{border:0;background:transparent;color:#bfb7aa;font:11px inherit;font-size:11px;padding:12px 17px;border-radius:5px;cursor:pointer;letter-spacing:.06em}
+    button:hover{color:#fff;background:#ffffff0d}button[aria-pressed="true"]{background:#c3a77722;color:#e3ceaa}button:focus-visible{outline:2px solid #c3a777;outline-offset:2px}.reset{border-left:1px solid #bca27a30;border-radius:0;padding-left:19px;margin-left:5px}
+    #status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ceb78f;background:#191612ee;padding:22px 30px;border:1px solid #bca27a30;border-radius:8px;font-size:13px}
+    #status[hidden]{display:none}.caption{position:absolute;bottom:107px;right:46px;text-align:right;color:#b9ac94;font-size:10px;letter-spacing:.13em;pointer-events:none}
+    @media(max-width:680px){header{top:24px;left:22px}h1{font-size:29px}.spec{right:22px;top:25px}.spec strong{font-size:19px}footer{bottom:20px;left:16px;right:16px;flex-direction:column-reverse;gap:12px}.hint{text-align:center;font-size:9px}button{padding:10px 12px}.caption{right:22px;bottom:125px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="可旋转的黑色音乐会三角钢琴三维模型"></main>
+  <header><div class="eyebrow">THE CONCERT COLLECTION / 01</div><h1>Concert Grand</h1><p>Steinway D 外观参考 · 全新三维建模</p></header>
+  <div class="spec"><strong>D · 274</strong><br>274 × 156 CM<br>88 KEYS · EBONY POLISH</div>
+  <div class="caption" id="caption">音乐厅舞台 / 整体视角</div>
+  <footer>
+    <div class="hint">拖动旋转 · 滚轮缩放 · 右键平移<br><span>音乐会三角钢琴 · 外观与可见结构复现</span></div>
+    <nav aria-label="展示视角">
+      <button data-view="hero" aria-pressed="true">整体</button><button data-view="keyboard" aria-pressed="false">键盘</button><button data-view="interior" aria-pressed="false">内部</button><button data-view="pedals" aria-pressed="false">踏板</button><button id="reset" class="reset" aria-label="复位至整体视角">↺ 复位</button>
+    </nav>
+  </footer>
+  <div id="status" role="status">正在布置舞台与钢琴…</div>
+  <script src="showcase.js"></script>
+</body>
+</html>
