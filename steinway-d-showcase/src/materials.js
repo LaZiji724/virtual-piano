@@ -32,7 +32,7 @@ export function woodTexture(stage = false) {
       let v = streak * 4 + fine * 1.4 + broad * 9 + n;
       if (stage) v += Math.sin(plank * 37.8) * 16;
       const joint = stage && (x % 128 < 2 || (y + (plank % 3) * 341) % 1024 < 2);
-      const base = stage ? [126, 88, 53] : [194, 151, 91];
+      const base = stage ? [116, 94, 70] : [194, 151, 91];
       const i = (y * canvas.width + x) * 4;
       for (let c = 0; c < 3; c++) image.data[i + c] = joint ? base[c] * .35 : base[c] + v * [1, .83, .6][c];
       image.data[i + 3] = 255;
@@ -63,11 +63,11 @@ export function makeMaterials() {
   const micro = microTexture();
   const wood = woodTexture();
   return {
-    lacquer: new THREE.MeshPhysicalMaterial({ color: 0x101113, metalness: 0, roughness: .21, clearcoat: 1, clearcoatRoughness: .085, roughnessMap: micro, envMapIntensity: 1.05 }),
+    lacquer: new THREE.MeshPhysicalMaterial({ color: 0x111113, metalness: 0, roughness: .18, clearcoat: 1, clearcoatRoughness: .075, roughnessMap: micro, envMapIntensity: 1.1 }),
     underside: new THREE.MeshPhysicalMaterial({ color: 0x161310, metalness: 0, roughness: .3, clearcoat: .8, clearcoatRoughness: .16 }),
     ebony: new THREE.MeshPhysicalMaterial({ color: 0x111111, roughness: .32, clearcoat: .35, clearcoatRoughness: .26 }),
     ivory: new THREE.MeshPhysicalMaterial({ color: 0xece9df, roughness: .27, clearcoat: .32, clearcoatRoughness: .2 }),
-    soundboard: new THREE.MeshPhysicalMaterial({ map: wood, color: 0xf2d4a5, roughness: .45, clearcoat: .2 }),
+    soundboard: new THREE.MeshPhysicalMaterial({ map: wood, color: 0xe0d0ae, roughness: .48, clearcoat: .2 }),
     maple: new THREE.MeshStandardMaterial({ map: wood, color: 0x97703e, roughness: .48 }),
     plate: new THREE.MeshPhysicalMaterial({ color: 0xb89147, metalness: .57, roughness: .33, roughnessMap: micro, clearcoat: .24 }),
     brass: new THREE.MeshStandardMaterial({ color: 0xc9a356, metalness: .9, roughness: .2 }),

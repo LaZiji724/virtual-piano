@@ -24,8 +24,8 @@ export function createEnvironment(renderer) {
 
 export function createStage(scene,renderer) {
   const stage=new THREE.Group();stage.name='concert-hall-stage';scene.add(stage);
-  const grain=woodTexture(true);grain.repeat.set(3,3);
-  const floorMat=new THREE.MeshStandardMaterial({map:grain,color:0xbba185,roughness:.39,metalness:0});
+  const grain=woodTexture(true);grain.repeat.set(12,12);
+  const floorMat=new THREE.MeshStandardMaterial({map:grain,color:0xc7bcb1,roughness:.43,metalness:0});
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,24),floorMat);floor.name='warm-oak-stage';floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;stage.add(floor);
   const reflection=new Reflector(new THREE.PlaneGeometry(18,18),{textureWidth:768,textureHeight:768,color:0x9d8b75,clipBias:.004});
   reflection.name='subtle-floor-reflection';reflection.rotation.x=-Math.PI/2;reflection.position.y=.0015;

@@ -21,9 +21,16 @@ try {
     const piano=showcase.piano,keyboard=piano.getObjectByName('keyboard-88-keys');
     const invalid=[];piano.traverse(object=>{const positions=object.geometry?.attributes?.position;if(positions)for(let i=0;i<positions.array.length;i++){if(!Number.isFinite(positions.array[i])){invalid.push(object.name);break;}}});
     const gl=showcase.renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
-    return {keyboard:keyboard.userData,whiteMeshes:keyboard.children.filter(o=>o.name.startsWith('key-')).length,blackInstances:keyboard.getObjectByName('black-keys-36').count,stringScale:piano.getObjectByName('string-scale').userData,invalidGeometry:invalid,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),model:piano.userData};
+    const first=keyboard.getObjectByName('key-21'),last=keyboard.getObjectByName('key-108');first.geometry.computeBoundingBox();last.geometry.computeBoundingBox();
+    const rim=piano.getObjectByName('continuous-bent-rim');rim.geometry.computeBoundingBox();
+    const black=keyboard.getObjectByName('black-keys-36');black.geometry.computeBoundingBox();
+    const bounds={keyboardWidth:last.position.x+last.geometry.boundingBox.max.x-first.position.x-first.geometry.boundingBox.min.x,rimWidth:rim.geometry.boundingBox.max.x-rim.geometry.boundingBox.min.x,whiteLength:first.geometry.boundingBox.max.z-first.geometry.boundingBox.min.z,blackLength:black.geometry.boundingBox.max.z-black.geometry.boundingBox.min.z,blackBase:black.geometry.boundingBox.max.x-black.geometry.boundingBox.min.x,keyTop:first.position.y+first.geometry.boundingBox.max.y};
+    return {keyboard:keyboard.userData,whiteMeshes:keyboard.children.filter(o=>o.name.startsWith('key-')).length,blackInstances:black.count,stringScale:piano.getObjectByName('string-scale').userData,invalidGeometry:invalid,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),model:piano.userData,measuredBounds:bounds};
   });
   assert.equal(report.structure.whiteMeshes,52);assert.equal(report.structure.blackInstances,36);assert.equal(report.structure.stringScale.notes,88);assert.deepEqual(report.structure.invalidGeometry,[]);
+  const bounds=report.structure.measuredBounds;
+  assert.ok(Math.abs(bounds.keyboardWidth-1.22555)<.001);assert.ok(Math.abs(bounds.rimWidth-1.58)<.001);assert.ok(Math.abs(bounds.whiteLength-.15)<.001);assert.ok(Math.abs(bounds.blackLength-.095)<.001);assert.ok(Math.abs(bounds.blackBase-.0127)<.0005);
+  report.scenarios.push('measured mesh proportions against independent reference dimensions');
   report.scenarios.push('88-key count and finite geometry');
   for(const name of ['hero','keyboard','interior','pedals','left','right','rear','top']) {
     if(['hero','keyboard','interior','pedals'].includes(name)) {
@@ -46,6 +53,7 @@ try {
   await page.evaluate(()=>{showcase.setView('hero',true);showcase.controls.autoRotate=true;showcase.controls.autoRotateSpeed=.75;showcase.clearMetrics();});
   await delay(10500);report.performance=await page.evaluate(()=>{showcase.controls.autoRotate=false;return showcase.metrics();});
   assert.ok(report.performance.fps>=30,`FPS ${report.performance.fps.toFixed(1)} below 30`);
+  assert.ok(report.performance.minOneSecondFps>=30,`Minimum 1-second FPS ${report.performance.minOneSecondFps.toFixed(1)} below 30`);
   report.scenarios.push('10-second rotating render at >=30 FPS');
   // Exercise extreme zoom and pan to validate collision and floor constraints.
   report.boundaries=await page.evaluate(async()=>{
@@ -55,6 +63,8 @@ try {
     return {position:p.toArray(),floorSafe:p.y>=.105,bodySafe:!(p.x>-.84&&p.x<.84&&p.z>-1.46&&p.z<1.4&&p.y>.1&&p.y<1.07)};
   });
   assert.ok(report.boundaries.floorSafe&&report.boundaries.bodySafe);report.scenarios.push('body and floor camera boundaries');
+  await page.evaluate(()=>{const s=showcase;s.setView('plan',true);s.piano.getObjectByName('open-lid').visible=false;s.piano.getObjectByName('music-desk').visible=false;});await delay(200);await page.screenshot({path:`${shots}proportions.png`});report.screenshots.push('shots/proportions.png');
+  await page.evaluate(()=>{showcase.piano.getObjectByName('open-lid').visible=true;showcase.piano.getObjectByName('music-desk').visible=true;});
   await page.setViewport({width:390,height:844,deviceScaleFactor:1});await page.evaluate(()=>showcase.setView('hero',true));await delay(350);
   assert.equal(await page.$$eval('[data-view]',bs=>bs.filter(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;}).length),4);
   await page.screenshot({path:`${shots}mobile.png`});report.screenshots.push('shots/mobile.png');report.scenarios.push('390px responsive controls');
